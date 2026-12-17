@@ -1,0 +1,13 @@
+follow_path_builder:
+  num_points:
+    type: int
+    default_value: 50
+    description: "Maximum number of poses in the generated straight-line reference."
+    validation:
+      gt_eq<>: [2]
+  min_point_spacing:
+    type: double
+    default_value: 0.05
+    description: "Desired maximum spacing between generated poses in metres."
+    validation:
+      gt_eq<>: [0.0]

@@ -1,0 +1,59 @@
+path_decorator:
+  seek_use_2d:
+    type: bool
+    default_value: true
+    description: "Use planar XY distance when seeking the nearest reference waypoint."
+  smooth_enabled:
+    type: bool
+    default_value: true
+    description: "Enable anchored Laplacian path smoothing."
+  smooth_data_weight:
+    type: double
+    default_value: 0.2
+    description: "Weight of each waypoint's original position during smoothing."
+    validation:
+      gt<>: [0.0]
+  smooth_weight:
+    type: double
+    default_value: 0.3
+    description: "Laplacian smoothing weight."
+    validation:
+      gt_eq<>: [0.0]
+  smooth_tolerance:
+    type: double
+    default_value: 1.0e-4
+    description: "Convergence tolerance for aggregate waypoint updates."
+    validation:
+      gt<>: [0.0]
+  smooth_max_iterations:
+    type: int
+    default_value: 1000
+    description: "Maximum smoothing iterations."
+    validation:
+      gt<>: [0]
+  trim_distance_m:
+    type: double
+    default_value: 5.0
+    description: "Maximum retained path arc length in metres, with zero disabling trimming."
+    validation:
+      gt_eq<>: [0.0]
+  recompute_orientations:
+    type: bool
+    default_value: false
+    description: "Recompute planar yaw from the processed path tangents."
+  viz_enabled:
+    type: bool
+    default_value: false
+    description: "Publish processed path visualizations when a visualizer is attached."
+  viz_smooth_topic:
+    type: string
+    default_value: "/smooth_path_viz"
+    description: "Visualization topic for the smoothed path before trimming."
+  viz_trimmed_topic:
+    type: string
+    default_value: "/trimmed_path_viz"
+    description: "Visualization topic for the final trimmed path."
+  viz_z_offset:
+    type: double
+    default_value: 0.06
+    description: "Visualization-only height offset in metres."
